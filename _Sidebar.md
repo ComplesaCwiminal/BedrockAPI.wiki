@@ -1,10 +1,24 @@
-# Main
-[Home](https://complecwaft.com/Comple/BedrockAPI/wiki/Home)
+<details>
+    <summary>Home</summary>
+	<a href="https://complecwaft.com/Comple/BedrockAPI/wiki/Home">Home</a>
+</details>
 
-# Modules
+<details>
+    <summary>Modules</summary>
+	<a>PLACEHOLDER</a>
+</details>
 
-# Guides
+<details>
+    <summary>Guides</summary>
+	<a>PLACEHOLDER</a>
+</details>
 
-# Advanced Usage
+<details>
+    <summary>Advanced Usage</summary>
+	<a>PLACEHOLDER</a>
+</details>
 
-# Explanations
+<details>
+    <summary>Explanations</summary>
+	<a>PLACEHOLDER</a>
+</details>
