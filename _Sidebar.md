@@ -5,7 +5,7 @@
 
 <details>
     <summary>Modules</summary>
-	<a>PLACEHOLDER</a>
+	<a href="https://complecwaft.com/Comple/BedrockAPI/wiki/Modules%2FModule-Overview">Module Overview</a>
 </details>
 
 <details>
