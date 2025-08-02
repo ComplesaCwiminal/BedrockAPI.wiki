@@ -95,7 +95,10 @@ Is called once during the modules addition or when the core is 'built'. Comes wi
 Main:  
 Is called every tick or at a defined rate.
 - DeltaTime
-	- The time between ticks. This is not accurate to the time it took your main to 'tick', just how long it took for the last frame to push. 
+	- The time between ticks. This is not accurate to the time it took your main to 'tick', just how long it took for the last frame to push.  
+    
+Cleanup:
+Called just before your core shuts down, and is used to release whatever assets you may have used.
 	
 ### Other Module Definition Things
 
