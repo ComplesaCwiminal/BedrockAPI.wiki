@@ -3,7 +3,7 @@ In Bedrock API a module is a core loadable chunk of code with a simple predefine
 
 ### The foundation
 
-Every Module has 5 required things before you can start working. They are as follows:A
+Every Module has 5 required things before you can start working. They are as follows:
 
 - Init function
 - Main function
