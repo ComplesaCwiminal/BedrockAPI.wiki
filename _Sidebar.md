@@ -1,1 +1,1 @@
-[Home](https://null)
+[Home](https://complecwaft.com/Comple/BedrockAPI/wiki/Home)
