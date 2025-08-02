@@ -3,8 +3,9 @@ In Bedrock API a module is a core loadable chunk of code with a simple predefine
 
 ### The foundation
 
-Every Module has 5 required things before you can start working. They are as follows:
+Every Module has 6 required things before you can start working. They are as follows:
 
+- The module Name
 - Init function
 - Main function
 - Cleanup function
@@ -19,6 +20,7 @@ A module definition is something you must return as a part of whatever table you
 {
 	type = "BedrockModule",
 	moduleDefinition = {
+            moduleName = "NAME",
             Init = init,
             Main = main,
             Cleanup = cleanup,
@@ -86,7 +88,7 @@ Your life cycle functions such as init, main, and cleanup in your module definit
 Init:  
 Is called once during the modules addition or when the core is 'built'. Comes with 2 parameters.  
 - Modules
-	- The requested modules from your module definition.
+	- a table with the requested modules from your module definition. They are indexed by their module name.
 - Core
 	- The core that your module is attached to. Use in place of the Core module.  
 
