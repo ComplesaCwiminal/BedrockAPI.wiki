@@ -5,12 +5,12 @@
 
 <details>
     <summary>Modules</summary>
-	<a href="https://complecwaft.com/Comple/BedrockAPI/wiki/Modules%2FModule-Overview">Module Overview</a>
+	<a href="Modules%2FModule-Overview">Module Overview</a>
 </details>
 
 <details>
     <summary>Guides</summary>
-	<a href="https://complecwaft.com/Comple/BedrockAPI/wiki/Guides%2FYour-First-Project">Your First Project</a>
+	<a href="Guides%2FYour-First-Project">Your First Project</a>
 </details>
 
 <details>
