@@ -14,10 +14,10 @@ For more info on each function click on the function name
 | --------------------------------------- | --------------------------------------------------------- |
 | [Tick](#tick)                           | Runs Bedrock Cores functions; Blocks indefinitely.        |
 | [Cleanup](#cleanup)                     | Strongly protected API level cleanup function.			  |
-| [AddSharedValue](#addsharedvalue)       |                                                           |
-| [RemoveSharedValue](#removesharedvalue) |                                                           |
-| [GetSharedValue](#getsharedvalue)       |                                                           |
-| [ModifySharedValue](#modifysharedvalue) |                                                           |
+| [AddSharedValue](#addsharedvalue)       | Attempts to add a value to the shared value table		  |
+| [RemoveSharedValue](#removesharedvalue) | Tries to remove a value from the shared value table	  	  |
+| [GetSharedValue](#getsharedvalue)       | Tries to get a value in the shared value table		  	  |
+| [ModifySharedValue](#modifysharedvalue) | Attempts to modify a value in the shared value table	  |
 
 ### Values
 
@@ -69,4 +69,44 @@ A strongly protected (akin to that of `private` in other languages) cleanup func
 
 ```lua
 	bedrockCore.Cleanup()
+```
+
+### AddSharedValue {#addsharedvalue}
+Tries to add a shared value to the shared value table. This can fail for two reasons. An attached hook declined your request, or the value already exists within the table. It is **strongly** recommended to use this over a standard lua global table, because of it's modifiable accessors. Set the accessor functions to set data access policies, or prevent access entirely.
+
+#### Parameters
+1. Value
+	- The value of what you set in the shared table
+2. Name
+	- The name
+#### Returns
+1. storedValue (table)
+	- Your value and it's metadata
+
+OR
+
+1. false
+2. string
+	- The error message
+
+#### storedValue
+
+
+|   Value  |   Type   | Description    |
+| -------- | -------- | -------------- |
+| name     | string   | the name as passed in |
+| id | number | The ID of the value |
+| value | any | The value as passed in |
+| size | number | A *very* approximate size of your value |
+
+| Functions | Params | Returns |
+| --------- | ------ | ------- |
+| onRemove  | none   | allowRemoval(boolean) |
+| onModify  | self, newValue(any) | acceptModification (boolean), computedNewValue(any)|
+| onRead | self | computedValue(any) |
+
+#### Usage
+
+```lua
+	local addedValue = bedrockCore.AddSharedValue(12, "ExampleItem")
 ```
