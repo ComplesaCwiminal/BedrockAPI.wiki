@@ -26,7 +26,7 @@ COMING SOON!
 
 #### Conventional usage method
 
- [Create Your First Projext](https://complecwaft.com/Comple/BedrockAPI/wiki/Guides%2FYour-First-Project)
+ [Create Your First Project](https://complecwaft.com/Comple/BedrockAPI/wiki/Guides%2FYour-First-Project)
 
 ----
 
