@@ -26,13 +26,13 @@ COMING SOON!
 
 #### Conventional usage method
 
- [Create Your First Project](https://complecwaft.com/Comple/BedrockAPI/wiki/Guides%2FYour-First-Project)
+ [Create Your First Project](Guides%2FYour-First-Project)
 
 ----
 
 ### Overviews
 
-- [Module Overview](https://complecwaft.com/Comple/BedrockAPI/wiki/Modules%2FModule-Overview)
+- [Module Overview](Modules%2FModule-Overview)
 
 ### Modules  
 The most important bundled modules are as follows
