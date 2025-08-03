@@ -38,6 +38,8 @@ For more info on each function click on the function name
 >
 
 
+### Tick {#tick}
+
 Runs the main update loop for Bedrock Core. Every program using BedrockAPI should include this, as it's what allows for your attached modules, the event handler, and several other systems to start working in your shell.
 
 #### Parameters
