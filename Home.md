@@ -12,11 +12,19 @@ COMING SOON!
 
 -----
 
-
-
  [//]: # (TODO)
 
 #### API style method
+
+-----
+
+COMING SOON!
+
+-----
+
+ [//]: # (TODO)
+
+#### Conventional usage method
 
  [Create Your First Projext](https://complecwaft.com/Comple/BedrockAPI/wiki/Guides%2FYour-First-Project)
 
