@@ -10,7 +10,7 @@
 
 <details>
     <summary>Guides</summary>
-	<a>PLACEHOLDER</a>
+	<a href="https://complecwaft.com/Comple/BedrockAPI/wiki/Guides%2FYour-First-Project">Your-First-Project</a>
 </details>
 
 <details>
