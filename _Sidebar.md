@@ -1,6 +1,6 @@
 <details>
     <summary>Home</summary>
-	<a href="https://complecwaft.com/Comple/BedrockAPI/wiki/Home">Home</a>
+	<a href="Home">Home</a>
 </details>
 
 <details>
