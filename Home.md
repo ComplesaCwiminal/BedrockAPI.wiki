@@ -52,7 +52,8 @@ It primarily does this by simply having a centralized and shared peripheral stat
 ### Get Involved!
 Due to the nature of our hosting solution you cannot push your own solutions, however you are allowed to fork freely or host your own versions on other git services as long as it's modified.
 
-Or you can get to know me personally, and get a user on our server so you can ssh in. I strongly discourage this though.
+Or you can get to know me personally, and get a user on our server so you can ssh in. I strongly discourage this though.  
+
  [//]: # (You'd have to doxx me to do this one. Hence the discouragement. However I expose all options, bad or not)
  
 ### Future Goals
