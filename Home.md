@@ -6,10 +6,19 @@ Welcome to Bedrock API's wiki page! Bedrock API is a suite of extensible systems
 
 #### Kernel style method
 
+-----
+
+COMING SOON!
+
+-----
+
+
+
  [//]: # (TODO)
 
 #### API style method
- [//]: # (TODO)
+
+ [Create Your First Projext](https://complecwaft.com/Comple/BedrockAPI/wiki/Guides%2FYour-First-Project)
 
 ----
 
@@ -43,9 +52,7 @@ Due to the nature of our hosting solution you cannot push your own solutions, ho
 
 - [X] Get a good nights rest.
 
-### Contact us! 
-
-[//]: # (Me, contact me. I'm the only one here)
+### Contact us!
 
 - [Comple@complecwaft.com](mailto:comple@complecwaft.com)
 
