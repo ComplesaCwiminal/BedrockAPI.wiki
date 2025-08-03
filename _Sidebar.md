@@ -5,7 +5,7 @@
 
 <details>
     <summary>Modules</summary>
-	<a href="Modules%2FModule-Overview">Module Overview</a>
+	<a href="Modules%2FModule-Overview">Module Overview</a>  
 	<a href="Modules%2FCore">Core Module</a>
 </details>
 
