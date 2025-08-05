@@ -12,7 +12,7 @@ Every Module has 6 required things before you can start working. They are as fol
 - Your Type (BedrockModule)
 - A module definition
 
-### Module Definitions
+### Module Definitions {#moduledef}
 
 A module definition is something you must return as a part of whatever table you `return` at the end of your API. The basic form for this would be as follows:
 
