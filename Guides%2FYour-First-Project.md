@@ -1,14 +1,14 @@
 ## Making your first project.
 
-BedrockAPI is a powerful tool for complex applications and rich experiences, but as a result it can be hard to quickly dive into. Making your first application can be daunting, and learning about complex topics like a conventional style project or a module project is likely too much to start with for many. For this project we'll be making an conventional style project, and since I know that probably doesn't mean much to you, I'll explain more as we continue.
+BedrockAPI is a powerful tool for complex applications and rich experiences, but as a result it can be hard to quickly dive into. Making your first application can be daunting, and learning about complex topics like the difference between a conventional style project or a module project is likely too much to start with for many. That being said, for this project we'll be making an conventional style project, and since I know that probably doesn't mean much to you, I'll explain more about what that entails as we continue.
 
 ### What are the differences between the two project types?
 
-There are many differences between the two project types, but the most important is that they're made for completely different use cases. A conventional style project is what you'll likely be using if you're making applications or user tools as a developer, but on the other hand, a module style project is what you'd likely want to use if you were making a complex API that needs Bedrocks structure.  
+There are many differences between the two project types, but the most important is that they're made for completely different use cases. A conventional style project is what you'll likely be using if you're making applications or user tools as a developer, but on the other hand, a module style project is what you'd likely want to use if you were making a complex API that needs Bedrock's structure.  
 
 ### Why does this guide choose a conventional project style?
 
-A conventional project style is the more common use case for many developers. It's also a more flexible approach, allowing you to declare how bedrock works for you and what you want to use it for. You have more control and this method is more useful for user facing projects.
+A conventional project style is the more common use case for many developers. It's also a more flexible approach, allowing you to declare how Bedrock works for you and what you want to use it for. You have more control and this method is more useful for user facing projects.
 
 ## Getting started.
 
@@ -25,7 +25,7 @@ Before you can begin writing code you'll need several things. Most of these will
 
 #### Setting up Bedrock 
 
-In order to set up Bedrock you'll likely want to set things up in the following manner. While this isn't an absolute requirement, the following steps in the guide may not work as written without you following this setup.
+In order to set up Bedrock you'll likely want to set things up in the following manner. While this isn't an absolute requirement, and I won't force you, the following steps in the guide may not work as written without you following this setup.
 
 #### Setup Steps
 1. Create the folder BedrockAPI in your root directory (`/`) 
@@ -57,7 +57,7 @@ local bedrockInput = require("BedrockAPI.BedrockInput")
 local bedrockGraphics = require("BedrockAPI.BedrockGraphics")
 ```
 
-Bedrock API in specific also has a few extra lines you'll need to get started.
+BedrockAPI in specific also has a few extra lines you'll need to get started.
 
 You'll need to make a new core instance, which you'll use to control your other modules life cycles.
 
@@ -71,7 +71,7 @@ If you want to use the modules you've `require`d then you'll also need to add th
 ```lua
 coreInstance:addModule(YOURNAME)
 ```
-or for our case, we'll just do this
+or for our case, we'll just do this:
 
 ```lua
 -- You don't need to add core, since it adds itself.
@@ -84,7 +84,7 @@ local coreInstance = bedrockCore.coreBuilder:new():addModule(bedrockInput):addMo
 
 Afterwards, you 'build' your core with `coreInstance:build()` to declare that it's ready, and to start checking dependencies.
 
-Here's how our code should look at this point in the project
+Here's how our code should look at this point in the project:
 
 ```lua
     local bedrockCore = require("BedrockAPI.BedrockCore")
@@ -100,7 +100,7 @@ Here's how our code should look at this point in the project
 
 #### Writing the footer content.
 
-To start we'll need to create the `main` function, but it's too soon to do anything with it before we write the footer. So for now just create with the following line
+To start we'll need to create the `main` function, however it's just a bit too soon to do anything with it, since we need to write the footer, first. So for now just create with the following line:
 
 ```lua
 function main()
@@ -110,14 +110,15 @@ end
 
 Now we can really start on the footer. The footer itself is a very simple piece of code, but the 'why' behind it is a bit more complex, so I'll guide you through it in pieces.
 
-To start bedrockAPI cannot function without it's tick function `bedrockCore.Tick()`, but it's got a major unfixable flaw. It is blocking (and also misnamed, sorry), so if you want to use it in a useful way, you're going to need to use the `parallel` library.
+To start bedrockAPI cannot function without it's tick function `bedrockCore.Tick()`, but it's got a major unfixable flaw. It is blocking (and also misnamed, sorry), so if you want to use it in a useful way, you're going to need to use the `parallel` library. In order to be able to run two (or more) functions at once.
 You can do this with the following line:
 
 ```lua
 -- main is for your own logic, and tick is for Bedrock's logic.
 parallel.waitForAny(main, bedrockCore.Tick)
 ```
-Now there's an important concept I have to explain to you, that isn't a common concern in Lua or in CC:Tweaked. Memory management. If you aren't careful a core can linger after your program ends leading to all sorts of bugs that are incredibly difficult to figure out. Now in most cases it is simple to handle BedrockAPI's memory. Just after you're done with your program (eg. after the `parallel` block) run this line
+Now there's an important concept I have to explain to you, that isn't a common concern in Lua or in CC:Tweaked. Memory management. If you aren't careful a core can linger after your program ends leading to all sorts of bugs that are incredibly difficult to figure out. Now in most cases it is simple to handle BedrockAPI's memory. Just after you're done with your program (eg. after the `parallel` block) run this line:
+
 ```lua
     -- Make sure to cleanup your core to avoid resource leaks
     coreInstance:Cleanup()
@@ -150,26 +151,26 @@ Now if you followed our guide correctly, you technically have a functional Bedro
 
 #### The bread and butter. The Main function.
 
-We should now start on the main function, since without it we'll struggle to ever get anything ever displayed. (while also using bedrocks features)  
+We should now start on the main function, since without it we'll struggle to ever get anything ever displayed. (while also using Bedrock's features)  
 In order to do anything graphical you'll likely want to wrap a monitor or terminal. Bedrock Input (which should actually be called I/O) luckily provides a convenient way to access peripherals. While CC:Tweaked has some peripheral capabilities, our peripherals are superior due to their use of callbacks, and their easily mutable shared state.
 
 Things will start speeding up from here on. Since we'll need to introduce many different pieces of Bedrock.
 
-We'll be using a generic display peripheral. It supports pretty much all display peripherals from the term to printers. Today we'll be using the term since it's the most versatile
+We'll be using a generic display peripheral. It supports pretty much all display peripherals from the term to printers. Today we'll just be using the term since it's the most versatile.
 
 ```lua
 -- Create a monitor to render to; Set term to a wrapped peripheral for another monitor
 local monitor = bedrockInput.GetGenericDisplayPeripheral(term)
 ```
 
-Now you'll be introduced to something you'd recognize if you've ever done web development. We will be creating a DOM (document object model), however unlike a conventional DOM, this is not designed for interaction. It's another misnomer that appeared over the course of development, again, I'm sorry. To create a DOM, you need to instantiate it with `bedrockGraphics.domBuilder:new()`, then set the monitor it displays to with `addMonitor(monitor)`, the full line would be 
+Now you'll be introduced to something you'd recognize if you've ever done web development. We will be creating a DOM (document object model), however unlike a conventional DOM, this is not designed for interaction. It's another misnomer that appeared over the course of development, again, I'm sorry, however it does still share plenty in common with a DOM. To create a DOM, you need to instantiate it with `bedrockGraphics.domBuilder:new()`, then set the monitor it displays to with `addMonitor(monitor)`, the full line would be: 
 
 ```lua 
 -- Create a new DOM to render to and set the monitor 
 local DOM = bedrockGraphics.domBuilder:new():addMonitor(monitor)
 ```
 
-After you're going to want to create a new object to show a simple hello world message. Objects like this are referred to as `gObject`s the modification functions are, `setPosition(X,Y,Z)`, `setText(Text)`, and finally we'll be using `setStyle(Name, Value)`. Set style is a little special, being capable of setting any style attached to the `gObject`, in this case we'll be using it to set the text align, since by default it is set to centered. 
+After you're going to want to create a new object to show a simple hello world message. Objects like this are referred to as `gObject`s, and the modification functions we'll be using are, `setPosition(X,Y,Z)`, `setText(Text)`, and finally we'll be using `setStyle(Name, Value)`. Set style is a little special, being capable of setting any style attached to the `gObject`, and in this case we'll be using it to set the text align, since by default it is set to centered. 
 
 
 Creating a `gObject` is simple. We'll do it like this here. Keep in mind you need to parent it to the DOM, or else it will never render.
@@ -185,17 +186,17 @@ Now we need to set it's style. We'll do that like this.
 hello:setPosition(1,1):setStyle("textAlign", "topleft"):setText("Hello World!")
 ```
 
-You now have an object that says "Hello World!", but I should note. Since nothing stops the programming from just finishing, and clearing itself up.
+You now have an object that says "Hello World!", but I should note. Since nothing stops the programming from just finishing, and clearing itself up, so you'd struggle quite a lot to see that result.
 
 So we'll fix that!
 
-First for clarity, we'll just make another visual object. That's simple enough, just set it up in a similar way, like this:
+First for clarity, we'll just make another visual object. That's simple enough, as you can set it up in a largely similar way, like this:
 
 ```lua
 -- Methods can be chained infinitely. 
 bedrockGraphics.objectBase:new():setPosition(1,monitor.height):setStyle("textAlign", "topleft"):setText("Press any key to continue"):setParent(DOM)
 ```
-Since that's only a visual element, we'll wait for a key press with `os.pullevent`
+Since that's only a visual element, we'll wait for a key press with `os.pullevent`. While Bedrock has it's own event system, we want to use this one specifically because of its blocking flaw.
 
 ```lua
 os.pullEvent("key") -- Base CC event pull because it's blocking.
