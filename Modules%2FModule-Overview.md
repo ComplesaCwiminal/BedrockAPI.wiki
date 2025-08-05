@@ -14,7 +14,7 @@ Every Module has 6 required things before you can start working. They are as fol
 
 ### Module Definitions
 
-A module definition is something you must return as a part of whatever table you return. The basic form for this would be as follows:
+A module definition is something you must return as a part of whatever table you `return` at the end of your API. The basic form for this would be as follows:
 
  ```lua
 {
@@ -42,7 +42,7 @@ A module definition is something you must return as a part of whatever table you
 }
 ```  
 
-It seems daunting, I know, but the format is much simpler than I can persuade you to believe. We'll start with the most complex part of my example.  
+It seems daunting, I know, but the format is much simpler than I can persuade you to believe. We'll start with the most complex part of my example, as I believe it'll quickly quell any fears you may have.  
 
 ### Dependencies  
 
@@ -59,7 +59,7 @@ Dependencies are a very robust and extensible system that you can use when makin
 - Module Name
 	- The name of the module you're looking for
 - Version
-	- The version of the module you're looking for, using semantic versioning. (or pick any version with the wild card of '*')
+	- The version of the module you're looking for, using semantic versioning. (or pick any version with the wildcard of '*', which will allow any version to pass)
 - Operand
 	- The operation you need to do to for it to be a success (eg. >, <, =, ==, >=, <=)
 
@@ -109,4 +109,6 @@ Called just before your core shuts down, and is used to release whatever assets 
     
     
 ### Final notes
-Anything past what is defined here is completely up to your specific design needs. This is just the requirements, but there are several other largely useful features you may find useful in other places. There are several other safety and security mechanisms that you'll likely want to use over many conventional Lua techniques like global tables, however they aren't strictly necessary for your module to function and are up to your own discretion to use.
+Anything past what is defined here is completely up to your specific design needs. This is just the requirements, but there are several other largely useful features you may find useful in other places. There are several other safety and security mechanisms that you'll likely want to use over many conventional Lua techniques like global tables, however they aren't strictly necessary for your module to function and are up to your own discretion to use. 
+
+Oh and please remember to `return` your module definition at the end of your script, or else we can't use it.
