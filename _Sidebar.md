@@ -1,7 +1,7 @@
 <details>
 <summary>Home</summary>
     
-[test](Home)
+[Home](Home)
 </details>
 
 <details>
