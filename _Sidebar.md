@@ -1,17 +1,20 @@
 <details>
-    <summary>Home</summary>
-	<a href="Home">Home</a>
+<summary>Home</summary>
+    
+[test](Home)
 </details>
 
 <details>
-    <summary>Modules</summary>
-	<a href="Modules%2FModule-Overview">Module Overview</a> </br>
-	<a href="Modules%2FCore">Core Module</a>
+<summary>Modules</summary>
+    
+[Module Overview](Modules%2FModule-Overview)  
+[Core Module](Modules%2FCore)
 </details>
 
 <details>
-    <summary>Guides</summary>
-	<a href="Guides%2FYour-First-Project">Your First Project</a>
+<summary>Guides</summary>
+
+[Your First Project](Guides%2FYour-First-Project)  
 </details>
 
 <details>
