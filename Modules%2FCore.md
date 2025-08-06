@@ -76,7 +76,7 @@ A strongly protected (akin to that of `private` in other languages) cleanup func
 ```
 
 ### AddSharedValue(Value, Name) {#addsharedvalue}
-Tries to add a shared value to the shared value table. This can fail for two reasons. An attached hook declined your request, or the value already exists within the table. It is **strongly** recommended to use this over a standard lua global table, because of it's modifiable accessors. Set the accessor functions to set data access policies, or prevent access entirely.
+Tries to add a shared value to the shared value table. This can fail for two reasons. An attached hook declined your request, or the value already exists within the table. It is **strongly** recommended to use this over a standard lua global table, because of its modifiable accessors. Set the accessor functions to set data access policies, or prevent access entirely.
 
 #### Parameters
 1. Value
@@ -117,7 +117,7 @@ OR
 
 ### RemoveSharedValue(id) {#removesharedvalue}
 
-Attempts to remove a shared value from the shared values system. This process can fail if the value refuses removal, or because the value in question is unresolvable. You can use the shared value's id, name, or the value's metadata table itself to find, and remove the value. 
+Attempts to remove a shared value from the shared values system. This process can fail if the value refuses removal, or because the value in question is unresolveable. You can use the shared value's id, name, or the value's metadata table itself to find, and remove the value. 
 
 #### Parameters
 1. table | number | string
@@ -172,7 +172,7 @@ IF `The operation failed`
 
 ### ModifySharedValue(id, newValue) {#modifysharedvalue}
 
-Modifies a shared value within the shared value system. A value can deny it's own modification, and it can decide *how* it's modified. 
+Modifies a shared value within the shared value system. A value can deny its own modification, and it can decide *how* it's modified. 
 
 #### Parameters
 
@@ -214,7 +214,7 @@ Core's specific configuration is as follows:
 
 The core builder is used to instantiate a core 'instance' to allow yourself to declare your usage of a set of Bedrock modules, and start them running on `Tick`. It is a builder pattern, which is a common pattern in many other languages due to it allowing method chaining which is vastly easier. 
 
-This also means any method that uses `self` as it's first argument, also returns `self`. You may also run code with the following pattern to implicitly set self as your first parameter: `coreBuilder:function(param)`.  
+This also means any method that uses `self` as its first argument, also returns `self`. You may also run code with the following pattern to implicitly set self as your first parameter: `coreBuilder:function(param)`.  
 The key difference is that you use `:` instead of `.`. Keep this in mind..  
 
 
@@ -226,8 +226,8 @@ The key difference is that you use `:` instead of `.`. Keep this in mind..
 | [build](#corebuilder:build) | 'builds' your core instance. Can only be used once per core instance. You can still add and remove modules after `build`ing  |
 | [Cleanup](#corebuilder:cleanup) | The cleanup function for your specific core. Typically you should use this in place of the main cleanup function.        |
 | [registerEvent](#corebuilder:registerevent) | Registers 'interest' in a CC:Tweaked event, and will run the given function whenever one occurs. |
-| [relinquishEvent](#corebuilder:relinquishevent) | Removes stated interest in an event, stopping it's function from running. |
-| [queueTimer](#corebuilder:queuetimer) | Queues a timer and runs it's callback function when it elapses. |
+| [relinquishEvent](#corebuilder:relinquishevent) | Removes stated interest in an event, stopping its function from running. |
+| [queueTimer](#corebuilder:queuetimer) | Queues a timer and runs its callback function when it elapses. |
 |[deprecateFunction](#corebuilder:deprecatefunction) | Deprecates a function; Calling a hook if it is call. **NYI** |
 | [createHook](#corebuilder:createhook) | Creates a `hook`, which is one of our most robust and extensible methods for interacting with outside sources |
 
@@ -274,7 +274,7 @@ Create a new and distinct version of the `coreBuilder`. You will not be able to 
 
 ### [coreBuilder](#corebuilder):addModule(module) {#corebuilder:addmodule}
 
-Adds a module to your core instance. This is **crucial** to allowing your module to function as intended, since it won't be included in updates without it. (nor will it get it's `init` or it's `cleanup`)
+Adds a module to your core instance. This is **crucial** to allowing your module to function as intended, since it won't be included in updates without it. (nor will it get its `init` or its `cleanup`)
 
 
 #### Parameters
@@ -433,7 +433,7 @@ IF `no event was found`
 
 ### [coreBuilder](#corebuilder):queueTimer(ms, callbackFunc) {#corebuilder:queuetimer}
 
-Queues a timer with a function attached that'll run when it finishes. It'll return a table representing the timer, with the ability to cancel it. Timer is calculated in real time, and will fire it's function the first frame after it finishes.
+Queues a timer with a function attached that'll run when it finishes. It'll return a table representing the timer, with the ability to cancel it. Timer is calculated in real time, and will fire its function the first frame after it finishes.
 
 #### Parameters
 
@@ -463,13 +463,13 @@ Queues a timer with a function attached that'll run when it finishes. It'll retu
 | maxDuration  | number   | The maximum duration this timer can be set for (by default it's the same as you initially set it to when queueing it)|
 | duration     | number   | The time remaining in the timer |
 | callback     | function | The `callbackFunc` as defined before |
-| Cancel	   | function | Allows you to 'cancel' the timer without it's callback being run |
+| Cancel	   | function | Allows you to 'cancel' the timer without its callback being run |
 
 ### [coreBuilder](#corebuilder):deprecateFunction(Func, ExtraInfo, Severity) {#corebuilder:deprecatefunction}
 
-Marks a function as deprecated. This does not stop it from running but it will log when it's run, along with it's `ExtraInfo`, and at the defined `Severity`. Core does not handle logging on it's own, but most loggers will crash for you if you set the severity to `fatal`.
+Marks a function as deprecated. This does not stop it from running but it will log when it's run, along with its `ExtraInfo`, and at the defined `Severity`. Core does not handle logging on its own, but most loggers will crash for you if you set the severity to `fatal`.
 
-*Marked as NYI because of it's capacity to misfire or fail to fire*
+*Marked as NYI because of its capacity to misfire or fail to fire*
 
 #### Parameters
 
@@ -530,7 +530,7 @@ Hooks have a special piece of functionality. Upon calling them (like you would a
 | Function | Parameters | Returns | Description |
 | -------- | ---------- | ------- | ----------- |
 | addHook | hook(function) | [hookMetadata](#corebuilder:createhook..addHook.hookMetadata)(table) | Adds a user defined hook. A way for external users to add their functions to be called in YOUR code. Each hook can return values of which you can choose to parse as you see fit|
-| removeHook | id(number) | none | Removes a hook by it's ID |
+| removeHook | id(number) | none | Removes a hook by its ID |
 | `hookName` (__call) | any (unknown) | table (any / unknown) | Runs all the attached hooks, and returns their return values as a table |
 
 
