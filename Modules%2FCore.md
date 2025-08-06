@@ -14,20 +14,20 @@ Also since we rely largely on duck typing, you do have the capacity to slot in y
 | Function                                | Description                                               |
 | --------------------------------------- | --------------------------------------------------------- |
 | [Tick](#tick)                           | Runs Bedrock Cores functions; Blocks indefinitely.        |
-| [Cleanup](#cleanup)                     | Strongly protected API level cleanup function.			  |
-| [AddSharedValue](#addsharedvalue)       | Attempts to add a value to the shared value table		  |
-| [RemoveSharedValue](#removesharedvalue) | Tries to remove a value from the shared value table	  	  |
-| [GetSharedValue](#getsharedvalue)       | Tries to get a value in the shared value table		  	  |
-| [ModifySharedValue](#modifysharedvalue) | Attempts to modify a value in the shared value table	  |
+| [Cleanup](#cleanup)                     | Strongly protected API level cleanup function.              |
+| [AddSharedValue](#addsharedvalue)       | Attempts to add a value to the shared value table          |
+| [RemoveSharedValue](#removesharedvalue) | Tries to remove a value from the shared value table            |
+| [GetSharedValue](#getsharedvalue)       | Tries to get a value in the shared value table                |
+| [ModifySharedValue](#modifysharedvalue) | Attempts to modify a value in the shared value table      |
 
 ### Values
 
 | Value                                  | Type   | Description                                              |
 | -------------------------------------- | ------ | -------------------------------------------------------- |
 | [moduleDefinition](#moduledefinition)  | table  | A table with a [standard format](Modules%2FModule-Overview#user-content-moduledef), required for a module to be integrated into Core |
-| [type](#type)                    		 | string | A constant in all bedrock modules; Reads "BedrockModule" |
-| [users](#users)				     	 | table  |	A debugging value with little external use               |
-| [coreBuilder](#corebuilder)		   	 | table  | A core builder. Separate from Core, it's how instances are managed.|
+| [type](#type)                             | string | A constant in all bedrock modules; Reads "BedrockModule" |
+| [users](#users)                          | table  |    A debugging value with little external use               |
+| [coreBuilder](#corebuilder)                | table  | A core builder. Separate from Core, it's how instances are managed.|
 
 
 <br></br>
@@ -51,8 +51,8 @@ Runs the main update loop for Bedrock Core. Every program using BedrockAPI shoul
 #### Usage
 
 ```lua
-	function main()
-    	-- ...
+    function main()
+        -- ...
     end
     
     parallel.waitForAny(main, bedrockCore.Tick)
@@ -62,9 +62,9 @@ A strongly protected (akin to that of `private` in other languages) cleanup func
 
 #### Parameters
 1. boolean
-	- If true, we disallow shutdown. This is only intended for internal use; Be VERY careful with it.
+    - If true, we disallow shutdown. This is only intended for internal use; Be VERY careful with it.
 2. table
-	- Only used in conjunction with dissallowShutdown, it's what you set the source replacement since the original one gets removed.
+    - Only used in conjunction with dissallowShutdown, it's what you set as the source replacement since the original one gets removed.
 
 #### Returns
 - None
@@ -72,7 +72,7 @@ A strongly protected (akin to that of `private` in other languages) cleanup func
 #### Usage
 
 ```lua
-	bedrockCore.Cleanup()
+    bedrockCore.Cleanup()
 ```
 
 ### AddSharedValue(Value, Name) {#addsharedvalue}
@@ -80,18 +80,18 @@ Tries to add a shared value to the shared value table. This can fail for two rea
 
 #### Parameters
 1. Value
-	- The value of what you set in the shared table
+    - The value of what you set in the shared table
 2. Name
-	- The name
+    - The name
 #### Returns
 1. storedValue (table)
-	- Your value and it's metadata
+    - Your value and it's metadata
 
 OR
 
 1. false
 2. string
-	- The error message
+    - The error message
 
 #### storedValue
 
@@ -112,7 +112,7 @@ OR
 #### Usage
 
 ```lua
-	local addedValue = bedrockCore.AddSharedValue(12, "ExampleItem")
+    local addedValue = bedrockCore.AddSharedValue(12, "ExampleItem")
 ```
 
 ### RemoveSharedValue(id) {#removesharedvalue}
@@ -121,21 +121,21 @@ Attempts to remove a shared value from the shared values system. This process ca
 
 #### Parameters
 1. table | number | string
-	- The identifier
+    - The identifier
 
 #### Returns
 1. boolean
-	- Whether the operation was a success  
+    - Whether the operation was a success  
 
 IF `Failure`
 
 2. string
-	- The error message (if applicable)
+    - The error message (if applicable)
 
 #### Usage
 
 ```lua
-	local addedValue = bedrockCore.AddSharedValue(12, "ExampleItem")
+    local addedValue = bedrockCore.AddSharedValue(12, "ExampleItem")
     
     bedrockCore.RemoveSharedValue(addedValue)
 ```
@@ -147,25 +147,25 @@ Gets a shared value from the shared value table. Now I should note this may not 
 
 #### Parameters
 1. table | number | string
-	- The identifier
+    - The identifier
 
 #### Returns
 
 1. any | table(any)
-	- The computed value(s) that was requested 
+    - The computed value(s) that was requested 
 
 IF `The operation failed`
 
 1. false
-	- Whether the operation was a success
+    - Whether the operation was a success
 
 2. string
-	- The error message (if applicable)
+    - The error message (if applicable)
 
 #### Usage
 
 ```lua
-	local addedValue = bedrockCore.AddSharedValue(12, "ExampleItem")
+    local addedValue = bedrockCore.AddSharedValue(12, "ExampleItem")
     
     print(bedrockCore.GetSharedValue(addedValue))
 ```
@@ -177,22 +177,22 @@ Modifies a shared value within the shared value system. A value can deny its own
 #### Parameters
 
 1. table | number | string
-	- The identifier
+    - The identifier
 2. any
-	- The value that you attempt to set the value to.
+    - The value that you attempt to set the value to.
     
 #### Returns
 
 1. boolean
-	- Whether the operation was a success  
+    - Whether the operation was a success  
 
 2. string
-	- The error (or success) message
+    - The error (or success) message
 
 #### Usage
 
 ```lua
-	local addedValue = bedrockCore.AddSharedValue(12, "ExampleItem")
+    local addedValue = bedrockCore.AddSharedValue(12, "ExampleItem")
     
     bedrockCore.ModifySharedValue(addedValue, 13)
 ```
@@ -218,7 +218,7 @@ This also means any method that uses `self` as its first argument, also returns 
 The key difference is that you use `:` instead of `.`. Keep this in mind..  
 
 
-| Function  |  Description 									 |
+| Function  |  Description                                      |
 | --------- |  ---------------------------------------------- |
 | [new](#corebuilder:new)       |  Instantiates a new coreBuilder instance        |
 | [addModule](#corebuilder:addmodule) |  Adds a module to your core instance |
@@ -228,7 +228,7 @@ The key difference is that you use `:` instead of `.`. Keep this in mind..
 | [registerEvent](#corebuilder:registerevent) | Registers 'interest' in a CC:Tweaked event, and will run the given function whenever one occurs. |
 | [relinquishEvent](#corebuilder:relinquishevent) | Removes stated interest in an event, stopping its function from running. |
 | [queueTimer](#corebuilder:queuetimer) | Queues a timer and runs its callback function when it elapses. |
-|[deprecateFunction](#corebuilder:deprecatefunction) | Deprecates a function; Calling a hook if it is call. **NYI** |
+|[deprecateFunction](#corebuilder:deprecatefunction) | Deprecates a function; Calling a hook if it is called. **NYI** |
 | [createHook](#corebuilder:createhook) | Creates a `hook`, which is one of our most robust and extensible methods for interacting with outside sources |
 
 
@@ -240,8 +240,8 @@ The key difference is that you use `:` instead of `.`. Keep this in mind..
 | onTimerAdded  | timerObj(table) | Runs when a timer is added to the core |
 | onTimerRemoved  | timerObj(table) | Occurs when a timer is removed from the core |
 | onTimerElapsed  | timerObj(table) | Runs when the timer finishes |
-| onModuleError  | attachedModules(table), module(table), message(string), errorFunc(table) | Occurs whenever a modules `Main` has an error. Has the power to 'catch' errors if an attached function returns any positive result (anything other than nil or false) |
-| onEventError  | event(table), message(string), erroredEvent(table) |  Occurs whenever a event encounters an error. Has the power to 'catch' errors if an attached function returns any positive result |
+| onModuleError  | attachedModules(table), module(table), message(string), errorFunc(table) | Occurs whenever a module’s `Main` has an error. Has the power to 'catch' errors if an attached function returns any positive result (anything other than nil or false) |
+| onEventError  | event(table), message(string), erroredEvent(table) |  Occurs whenever an event encounters an error. Has the power to 'catch' errors if an attached function returns any positive result |
 | onDeprecatedCall  | function, any, number       | Called when a deprecated function is called for logging|
 | Log  | message(string), severity(string), level(number), extras(... (any))| The dedicated general purpose logging hook. It's generally preferred over the other hooks if you don't fit exactly into the above error categories. Especially since your severity is the most important decider for logs. |
 | PreAddSharedValue  | TODO       | Fires before a value is added to the shared value table. If any positive result is received then it **blocks** the value from being added. |
@@ -269,18 +269,18 @@ Create a new and distinct version of the `coreBuilder`. You will not be able to 
 #### Usage
 
 ```lua
-	local core = bedrockCore.coreBuilder:new()
+    local core = bedrockCore.coreBuilder:new()
 ```
 
 ### [coreBuilder](#corebuilder):addModule(module) {#corebuilder:addmodule}
 
-Adds a module to your core instance. This is **crucial** to allowing your module to function as intended, since it won't be included in updates without it. (nor will it get its `init` or its `cleanup`)
+Adds a module to your core instance. This is **crucial** to allow your module to function as intended, since it won't be included in updates without it. (nor will it get its `init` or its `cleanup`)
 
 
 #### Parameters
 
 1. table
-	- The table given when you `require` a module.  
+    - The table given when you `require` a module.  
 
 #### Returns
 
@@ -296,7 +296,7 @@ Adds a module to your core instance. This is **crucial** to allowing your module
 #### Usage
 
 ```lua
-	local core = bedrockCore.coreBuilder:new():addModule(bedrockInput)
+    local core = bedrockCore.coreBuilder:new():addModule(bedrockInput)
 ```
 
 ### [coreBuilder](#corebuilder):removeModule(module) {#corebuilder:removemodule}
@@ -307,7 +307,7 @@ Removes the provided module by checking names together. It will try to remove th
 #### Parameters
 
 1. table
-	- The table given when you `require` a module.  
+    - The table given when you `require` a module.  
 
 #### Returns
 
@@ -317,7 +317,7 @@ IF `No module matches`
 
 2. false
 3. string
-	- An error message.
+    - An error message.
 
 #### Throws 
 
@@ -329,12 +329,12 @@ IF `No module matches`
 
 ```lua
 -- This does nothing, but you can do it!
-	local core = bedrockCore.coreBuilder:new():addModule(bedrockInput):removeModule(bedrockInput)
+    local core = bedrockCore.coreBuilder:new():addModule(bedrockInput):removeModule(bedrockInput)
 ```
 
 ### [coreBuilder](#corebuilder):build() {#corebuilder:build}
 
-Builds a core into its running state. It's a one way operation that runs all the `Init` function defined in each of your added modules, and check for missing dependencies. Along with allowing your core's modules to have their `Main`s called every frame. However it does also increase scrutiny on your core instance. After building your core instance, it will now be subject to dependency checking whenever a module is added or removed. 
+Builds a core into its running state. It's a one way operation that runs all the `Init` function defined in each of your added modules, and checks for missing dependencies. Along with allowing your core's modules to have their `Main`s called every frame. However it does also increase scrutiny on your core instance. After building your core instance, it will now be subject to dependency checking whenever a module is added or removed. 
 
 
 #### Parameters
@@ -354,7 +354,7 @@ Builds a core into its running state. It's a one way operation that runs all the
 #### Usage
 
 ```lua
-	local core = bedrockCore.coreBuilder:new():addModule(bedrockInput):build()
+    local core = bedrockCore.coreBuilder:new():addModule(bedrockInput):build()
 ```
 
 ### [coreBuilder](#corebuilder):Cleanup(disallowShutdown) {#corebuilder:cleanup}
@@ -373,7 +373,7 @@ A core level cleanup function. This one is safer because it only cleans up *your
 #### Usage
 
 ```lua
-	core:Cleanup()
+    core:Cleanup()
 ```
 
 ### [coreBuilder](#corebuilder):registerEvent(EventName, EventFunction) {#corebuilder:registerevent}
@@ -385,7 +385,7 @@ An alternative to os.pullEvent. This alternative is non-blocking, meaning your c
 1. string
     - The event you're 'listening' for. Your function will run when this event occurs
 2. function
-	- The function you want run when the even occurs
+    - The function you want run when the even occurs
 
 #### Returns
 
@@ -400,11 +400,11 @@ An alternative to os.pullEvent. This alternative is non-blocking, meaning your c
 #### Usage
 
 ```lua
-	local diskEvent = core:registerEvent("disk", handleDisk)
+    local diskEvent = core:registerEvent("disk", handleDisk)
 ```
 ### [coreBuilder](#corebuilder):relinquishEvent(event) {#corebuilder:relinquishevent}
 
-Unhooks your registered event from the event system. In simpler terms, stops your function from being called when the event happens. If there was no event to remove, then the second return will be false.
+Unhooks your registered event from the event system. In simpler terms, it stops your function from being called when the event happens. If there was no event to remove, then the second return will be false.
 
 #### Parameters
 
@@ -422,13 +422,13 @@ IF `no event was found`
 
 #### Throws 
 
-- If `event` is invalid (isn't a number or the table provided when registering event).
+- If `event` is invalid (isn't a number or the table provided when registering an event).
 
 
 #### Usage
 
 ```lua
-	core:relinquishEvent(diskEvent)
+    core:relinquishEvent(diskEvent)
 ```
 
 ### [coreBuilder](#corebuilder):queueTimer(ms, callbackFunc) {#corebuilder:queuetimer}
@@ -440,7 +440,7 @@ Queues a timer with a function attached that'll run when it finishes. It'll retu
 1. number
     - The length of the timer in ms
 2. function
-	- The function to call when the timer is done (elapses)
+    - The function to call when the timer is done (elapses)
 
 #### Returns {#corebuilder:queuetimer..returns}
 
@@ -451,8 +451,8 @@ Queues a timer with a function attached that'll run when it finishes. It'll retu
 #### Usage
 
 ```lua
-	-- Multiply by 1000 to convert seconds into ms.
-	local timer = core:queueTimer(3.5 * 1000, onTimerElapsed)
+    -- Multiply by 1000 to convert seconds into ms.
+    local timer = core:queueTimer(3.5 * 1000, onTimerElapsed)
 ```
 
 #### [timer](#corebuilder:queuetimer..returns) {#coreBuilder:queueTimer.timer}
@@ -463,7 +463,7 @@ Queues a timer with a function attached that'll run when it finishes. It'll retu
 | maxDuration  | number   | The maximum duration this timer can be set for (by default it's the same as you initially set it to when queueing it)|
 | duration     | number   | The time remaining in the timer |
 | callback     | function | The `callbackFunc` as defined before |
-| Cancel	   | function | Allows you to 'cancel' the timer without its callback being run |
+| Cancel       | function | Allows you to 'cancel' the timer without its callback being run |
 
 ### [coreBuilder](#corebuilder):deprecateFunction(Func, ExtraInfo, Severity) {#corebuilder:deprecatefunction}
 
@@ -476,9 +476,9 @@ Marks a function as deprecated. This does not stop it from running but it will l
 1. function
     - The function to mark as deprecated
 2. any | table
-	- Extra related info to the functions deprecations. Use for explanations, function names, and more. I recommend using JSON or a table to format your values for easier searching for important information. (eg a function name) 
+    - Extra related info to the functions deprecations. Use for explanations, function names, and more. I recommend using JSON or a table to format your values for easier searching for important information. (eg a function name) 
 3. string
-	- The level of the error (eg. "fatal", "info", "warning"). You should follow convention, but you don't need to 
+    - The level of the error (eg. "fatal", "info", "warning"). You should follow convention, but you don't need to 
 #### Returns
 
 1. self  
@@ -487,7 +487,7 @@ Marks a function as deprecated. This does not stop it from running but it will l
 #### Usage
 
 ```lua
-	core:deprecateFunction(oldFunction, {name = "oldFunction"})
+    core:deprecateFunction(oldFunction, {name = "oldFunction"})
 ```
 ### [coreBuilder](#corebuilder):createHook(obj, hookName, ...) {#corebuilder:createhook}
 
@@ -499,9 +499,9 @@ Creates a hook. A fundamental data type in BedrockAPI. Used to allow outside sou
 1. table
     - The object that you want to add the hook to
 2. string
-	- The hooks name. Essential for using it.
+    - The hook’s name. Essential for using it.
 3. ... (strings | any)
-	- The expected types of your params. Leave them as nil to disable type checking (to expect nil, use "nil", and with strings, you'll need to do, "string") 
+    - The expected types of your params. Leave them as nil to disable type checking (to expect nil, use "nil", and with strings, you'll need to do, "string") 
     
 #### Returns
 
@@ -540,6 +540,3 @@ Hooks have a special piece of functionality. Upon calling them (like you would a
 | -------- | -------- | -------- |
 | id     | number | The ID of an event. Typically used for removal. |
 | event | function | The actual function to be ran. |
-
-
-
