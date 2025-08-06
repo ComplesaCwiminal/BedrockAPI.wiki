@@ -245,6 +245,33 @@ The key difference is that you use `:` instead of `.`. Keep this in mind..
 | onDeprecatedCall  | function, any, number       | Called when a deprecated function is called for logging|
 | Log  | message(string), severity(string), level(number), extras(... (any))| The dedicated general purpose logging hook. It's generally preferred over the other hooks if you don't fit exactly into the above error categories. Especially since your severity is the most important decider for logs. |
 | PreAddSharedValue  | TODO       | Fires before a value is added to the shared value table. If any positive result is received then it **blocks** the value from being added. |
+
+> A note:
+> 
+> All coreBuilder functions return `self`! Keep this in mind since it's what allows for the method chaining previously mentioned.
+
+
+
+### [coreBuilder](#corebuilder):new() {#corebuilder:new}
+
+Create a new and distinct version of the `coreBuilder`. You will not be able to modify other `coreBuilder`s through this instance, but you can still modify the global state of the above functions.  
+**PLEASE DO NOT DO THIS.** There is almost *never* a time in which this would be useful.
+
+
+#### Parameters
+
+- none
+
+#### Returns
+
+1. self
+
+#### Usage
+
+```lua
+	local core = bedrockCore.coreBuilder:new()
+```
+
 ### [coreBuilder](#corebuilder):addModule(module) {#corebuilder:addmodule}
 
 Adds a module to your core instance. This is **crucial** to allowing your module to function as intended, since it won't be included in updates without it. (nor will it get it's `init` or it's `cleanup`)
