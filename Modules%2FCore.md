@@ -280,6 +280,7 @@ Adds a module to your core instance. This is **crucial** to allowing your module
 - If table given doesn't contain a module definition.  
 - If no module is given.
 - ~~If you're too mean to it. This *IS* rare. but it's a well documented edge case.~~
+- If the core is built and a dependency check fails.
 
 #### Usage
 
@@ -289,7 +290,7 @@ Adds a module to your core instance. This is **crucial** to allowing your module
 
 ### [coreBuilder](#corebuilder):removeModule(module) {#corebuilder:removemodule}
 
-Removes the provided module by checking names together. It will try to remove the first module with a matching name to the module provided.
+Removes the provided module by checking names together. It will try to remove the first module with a matching name to the module provided. After build dependency checks are enforced on module modification
 
 
 #### Parameters
@@ -311,6 +312,7 @@ IF `No module matches`
 
 - If table given doesn't contain a module definition.    
 - If no module is given.
+- If the core is built and a dependency check fails.
 
 #### Usage
 
@@ -331,6 +333,12 @@ Builds a core into its running state. It's a one way operation that runs all the
 #### Returns
 
 - self
+
+#### Throws 
+
+- If a module is missing a dependency.    
+- If a module has a conflicting dependency.
+
 
 #### Usage
 
@@ -383,62 +391,6 @@ An alternative to os.pullEvent. This alternative is non-blocking, meaning your c
 ```lua
 	local diskEvent = core:registerEvent("disk", handleDisk)
 ```
-### [coreBuilder](#corebuilder):relinquishEvent(event) {#corebuilder:relinquishevent}
-
-Unhooks your registered event from the event system. In simpler terms, stops your function from being called when the event happens. If there was no event to remove, then the second return will be false.
-
-#### Parameters
-
-1. table | number
-    - The event or id of the event that you're looking to remove.
-
-#### Returns
-
-1. self  
-2. true  
-
-IF `no event was found`  
-
-2. false 
-
-#### Throws 
-
-- If `event` is invalid (isn't a number or the table provided when registering event).
-
-
-#### Usage
-
-```lua
-	core:relinquishEvent(diskEvent)
-```
-
-### [coreBuilder](#corebuilder):registerEvent(EventName, EventFunction) {#corebuilder:registerevent}
-
-An alternative to os.pullEvent. This alternative is non-blocking, meaning your code won't stop when you run this, and the function you set will run when the event is found.
-
-#### Parameters
-
-1. string
-    - The event you're 'listening' for. Your function will run when this event occurs
-2. function
-	- The function you want run when the even occurs
-
-#### Returns
-
-1. self
-
-#### Throws 
-
-- If no function is given.    
-- If given `EventFunction` is not a function.
-
-
-#### Usage
-
-```lua
-	local diskEvent = core:registerEvent("disk", handleDisk)
-```
-     
 ### [coreBuilder](#corebuilder):relinquishEvent(event) {#corebuilder:relinquishevent}
 
 Unhooks your registered event from the event system. In simpler terms, stops your function from being called when the event happens. If there was no event to remove, then the second return will be false.
@@ -566,10 +518,17 @@ Hooks have a special piece of functionality. Upon calling them (like you would a
 
 | Function | Parameters | Returns | Description |
 | -------- | ---------- | ------- | ----------- |
-| addHook | hook(function) | hookMetadata(table) | Adds a user defined hook. A way for external users to add their functions to be called in YOUR code. Each hook can return values of which you can choose to parse as you see fit|
+| addHook | hook(function) | [hookMetadata](#corebuilder:createhook..addHook.hookMetadata)(table) | Adds a user defined hook. A way for external users to add their functions to be called in YOUR code. Each hook can return values of which you can choose to parse as you see fit|
 | removeHook | id(number) | none | Removes a hook by it's ID |
 | `hookName` (__call) | any (unknown) | table (any / unknown) | Runs all the attached hooks, and returns their return values as a table |
 
+
+### hookMetadata {#corebuilder:createhook..addHook.hookMetadata}
+
+| Value | Type | Description |
+| -------- | -------- | -------- |
+| id     | number | The ID of an event. Typically used for removal. |
+| event | function | The actual function to be ran. |
 
 
 
