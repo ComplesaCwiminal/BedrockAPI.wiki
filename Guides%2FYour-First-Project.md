@@ -103,7 +103,7 @@ Here's how our code should look at this point in the project:
 To start we'll need to create the `main` function, however it's just a bit too soon to do anything with it, since we need to write the footer, first. So for now just create with the following line:
 
 ```lua
-function main()
+local function main()
 
 end
 ```
