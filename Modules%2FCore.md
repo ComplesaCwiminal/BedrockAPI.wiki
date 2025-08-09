@@ -107,7 +107,7 @@ OR
 | --------- | ------ | ------- |
 | onRemove  | none   | allowRemoval(boolean) |
 | onModify  | self, newValue(any) | acceptModification (boolean), computedNewValue(any)|
-| onRead | self | acceptModification (boolean), computedValue(any) |
+| onRead | self | allowRead (boolean), computedValue(any) |
 
 #### Usage
 
@@ -117,7 +117,7 @@ OR
 
 ### RemoveSharedValue(id) {#removesharedvalue}
 
-Attempts to remove a shared value from the shared values system. This process can fail if the value refuses removal, or because the value in question is unresolveable. You can use the shared value's id, name, or the value's metadata table itself to find, and remove the value. 
+Attempts to remove a shared value from the shared values system. This process can fail if the value refuses removal, or because the value in question is unresolvable. You can use the shared value's id, name, or the value's metadata table itself to find, and remove the value. 
 
 #### Parameters
 1. table | number | string
