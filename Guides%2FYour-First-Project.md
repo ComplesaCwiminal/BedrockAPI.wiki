@@ -10,36 +10,36 @@ There are many differences between the two project types, but the most important
 
 A conventional project style is the more common use case for many developers. It's also a more flexible approach, allowing you to declare how Bedrock works for you and what you want to use it for. You have more control and this method is more useful for user facing projects.
 
-## Getting started.
+## Getting started.  
 
 Before you can begin writing code you'll need several things. Most of these will likely feel like a given to many who are familiar with programming, but it's useful to mention them because those inexperienced will benefit from explicit advice, and even if you're experienced going over it from writing may help you remember what you'd otherwise forget.
 
-#### What you'll need
+#### What you'll need  
 
 - A text editor or IDE (such as Visual Studio, or VSCode)
 - Bedrock Modules:
-	- Bedrock Core
-	- Bedrock Graphics
-	- Bedrock Input
+        - Bedrock Core
+        - Bedrock Graphics
+        - Bedrock Input
 - 2 KB of free space (after the modules are installed)
 
-#### Setting up Bedrock 
+#### Setting up Bedrock  
 
 In order to set up Bedrock you'll likely want to set things up in the following manner. While this isn't an absolute requirement, and I won't force you, the following steps in the guide may not work as written without you following this setup.
 
 #### Setup Steps
-1. Create the folder BedrockAPI in your root directory (`/`) 
-	- You can go to your root directory by just running `cd /`
-	- Then you can do this by running `mkdir BedrockAPI/` in the above directory.
-    - Afterwards run `cd BedrockAPI/` to move into the directory
-    - Lastly you can simply drag and drop your files into the folder to copy them over.
+1. Create the folder BedrockAPI in your root directory (`/`)  
+        - You can go to your root directory by just running `cd /`
+        - Then you can do this by running `mkdir BedrockAPI/` in the above directory.
+        - Afterwards run `cd BedrockAPI/` to move into the directory
+        - Lastly you can simply drag and drop your files into the folder to copy them over.
 
 2. Create your program file within your IDE  
-	- We'll be calling our file `BasicProject.lua`, but you can give it any name you want.
-    - We'll come back to the file's contents in a second.
+        - We'll be calling our file `BasicProject.lua`, but you can give it any name you want.
+        - We'll come back to the file's contents in a second.
 3. Verify your installation
-	- This step is more abstract, but if `require("BedrockAPI.BedrockCore")` errors  when run within lua, then the installation has failed.
-    
+        - This step is more abstract, but if `require("BedrockAPI.BedrockCore")` errors  when run within lua, then the installation has failed.
+
 ### Writing your program
 
 In order to use any API in both Lua and CC:Tweaked, you'll need to write some code to interface with it. This is something you cannot get around, and is a Lua enforced requirement. Luckily it's pretty simple, especially since we already know the modules we'll be using.  
@@ -47,10 +47,13 @@ In order to use any API in both Lua and CC:Tweaked, you'll need to write some co
 #### Writing the header pieces.
 
 To `require` any bedrock module:
+
 ```lua
 local YOURNAME = require("BedrockAPI.YOURMODULENAME")
 ```
+
 `require`ing our specific bedrock modules:
+
 ```lua
 local bedrockCore = require("BedrockAPI.BedrockCore")
 local bedrockInput = require("BedrockAPI.BedrockInput")
@@ -71,13 +74,16 @@ If you want to use the modules you've `require`d then you'll also need to add th
 ```lua
 coreInstance:addModule(YOURNAME)
 ```
+
 or for our case, we'll just do this:
 
 ```lua
 -- You don't need to add core, since it adds itself.
 coreInstance:addModule(bedrockInput):addModule(bedrockGraphics)
 ```
-This can be compacted into the following line 
+
+This can be compacted into the following line: 
+
 ```lua
 local coreInstance = bedrockCore.coreBuilder:new():addModule(bedrockInput):addModule(bedrockGraphics)
 ```
@@ -117,6 +123,7 @@ You can do this with the following line:
 -- main is for your own logic, and tick is for Bedrock's logic.
 parallel.waitForAny(main, bedrockCore.Tick)
 ```
+
 Now there's an important concept I have to explain to you, that isn't a common concern in Lua or in CC:Tweaked. Memory management. If you aren't careful a core can linger after your program ends leading to all sorts of bugs that are incredibly difficult to figure out. Now in most cases it is simple to handle BedrockAPI's memory. Just after you're done with your program (eg. after the `parallel` block) run this line:
 
 ```lua
@@ -163,15 +170,14 @@ We'll be using a generic display peripheral. It supports pretty much all display
 local monitor = bedrockInput.GetGenericDisplayPeripheral(term)
 ```
 
-Now you'll be introduced to something you'd recognize if you've ever done web development. We will be creating a DOM (document object model), however unlike a conventional DOM, this is not designed for interaction. It's another misnomer that appeared over the course of development, again, I'm sorry, however it does still share plenty in common with a DOM. To create a DOM, you need to instantiate it with `bedrockGraphics.domBuilder:new()`, then set the monitor it displays to with `addMonitor(monitor)`, the full line would be: 
+Now you'll be introduced to something you'd recognize if you've ever done web development. We will be creating a DOM (document object model), however unlike a conventional DOM, this is not designed for interaction. It's another misnomer that appeared over the course of development, again, I'm sorry, however it does still share plenty in common with a DOM. To create a DOM, you need to instantiate it with `bedrockGraphics.domBuilder:new()`, then set the monitor it displays to with `addMonitor(monitor)`, the full line would be:  
 
-```lua 
+```lua
 -- Create a new DOM to render to and set the monitor 
 local DOM = bedrockGraphics.domBuilder:new():addMonitor(monitor)
 ```
 
-After you're going to want to create a new object to show a simple hello world message. Objects like this are referred to as `gObject`s, and the modification functions we'll be using are, `setPosition(X,Y,Z)`, `setText(Text)`, and finally we'll be using `setStyle(Name, Value)`. Set style is a little special, being capable of setting any style attached to the `gObject`, and in this case we'll be using it to set the text align, since by default it is set to centered. 
-
+After you're going to want to create a new object to show a simple hello world message. Objects like this are referred to as `gObject`s, and the modification functions we'll be using are, `setPosition(X,Y,Z)`, `setText(Text)`, and finally we'll be using `setStyle(Name, Value)`. Set style is a little special, being capable of setting any style attached to the `gObject`, and in this case we'll be using it to set the text align, since by default it is set to centered.  
 
 Creating a `gObject` is simple. We'll do it like this here. Keep in mind you need to parent it to the DOM, or else it will never render.
 
@@ -179,6 +185,7 @@ Creating a `gObject` is simple. We'll do it like this here. Keep in mind you nee
 -- A Hello World Object! Make sure it's on the DOM
 local hello = bedrockGraphics.objectBase:new():setParent(DOM)
 ```
+
 Now we need to set it's style. We'll do that like this.
 
 ```lua
@@ -196,6 +203,7 @@ First for clarity, we'll just make another visual object. That's simple enough, 
 -- Methods can be chained infinitely. 
 bedrockGraphics.objectBase:new():setPosition(1,monitor.height):setStyle("textAlign", "topleft"):setText("Press any key to continue"):setParent(DOM)
 ```
+
 Since that's only a visual element, we'll wait for a key press with `os.pullevent`. While Bedrock has it's own event system, we want to use this one specifically because of its blocking flaw.
 
 ```lua
@@ -203,6 +211,7 @@ os.pullEvent("key") -- Base CC event pull because it's blocking.
 ```
 
 After all of this your project should more or less look like this:
+
 ```lua
     local bedrockCore = require("BedrockAPI.BedrockCore")
     local bedrockInput = require("BedrockAPI.BedrockInput")
