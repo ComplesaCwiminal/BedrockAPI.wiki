@@ -516,7 +516,7 @@ Creates a hook. A fundamental data type in BedrockAPI. Used to allow outside sou
 
 ### The Hooks System {#hooksexplanation}
 
-Hooks have a special piece of functionality. Upon calling them (like you would a function) They run all attached functions, and collect their values to return to you. This is an abstract pattern, but depending on your usage it can be one of the more powerful.
+Hooks have a special piece of functionality. Upon calling them (like you would a function) They run all attached functions, and collect their values to return to you. This is an abstract pattern, but depending on your usage it can be one of the more powerful ones.
 
 | Value | type | Description |
 | -------- | -------- | -------- |
