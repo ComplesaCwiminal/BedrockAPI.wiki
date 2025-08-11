@@ -19,10 +19,10 @@
 
 <details>
     <summary>Advanced Usage</summary>
-	<a>PLACEHOLDER</a>
+    <a>PLACEHOLDER</a>
 </details>
 
 <details>
     <summary>Explanations</summary>
-	<a>PLACEHOLDER</a>
+    <a>PLACEHOLDER</a>
 </details>

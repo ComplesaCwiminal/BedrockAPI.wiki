@@ -28,6 +28,7 @@ Before you can begin writing code you'll need several things. Most of these will
 In order to set up Bedrock you'll likely want to set things up in the following manner. While this isn't an absolute requirement, and I won't force you, the following steps in the guide may not work as written without you following this setup.
 
 #### Setup Steps
+
 1. Create the folder BedrockAPI in your root directory (`/`)  
         - You can go to your root directory by just running `cd /`
         - Then you can do this by running `mkdir BedrockAPI/` in the above directory.
