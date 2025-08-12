@@ -34,9 +34,8 @@ After a hook is created it'll create or place itself in the supplied object's `h
 
 ### Using a hook (Internal)
 
-Using a hook internally is more of an art than a science, and I can't guide you much on *how* you choose to use a hook, but I can give you tips, tricks, and the basics of *what* you can do.
+Using a hook internally is more of an art than a science, and I can't guide you much on *how* you choose to use a hook, but I can give you tips, tricks, and the basics of *what* you can do. A hook can be ran by simply calling the hook as if it were a function. (eg. `object.hooks.hookName(args)`) and it'll return a table of all the returns given by any hooked in functions. You can use these to make further decisions, and modify how you react to any given situation.
 
-[TODO]
 
 ### Using a hook (External)
 
