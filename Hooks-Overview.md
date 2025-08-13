@@ -47,7 +47,7 @@ Using a hook internally is more of an art than a science, and I can't guide you 
 ##### Any Return
 
 This interpretation method is characterized by its use of **any** non-`nil` return as its condition for branching.  
-This can also be done in reverse. (Place a not in front of the results conditional)
+This can also be done in reverse. (Place a `not` in front of the result's conditional)
 
 A common implementation of this method follows:
 
