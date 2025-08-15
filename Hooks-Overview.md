@@ -1,6 +1,6 @@
 ## Hooks Overview
 
-Hooks are a staple in both BedrockAPI and computing as a whole. It is used to allow you to place in points to allow other programs or even other points of your own code to run under the conditions you specify. Additionally you can also gather the returned values of your attached hooks to make decisions on how you want to continue, or ignore them, and never run them. That seems wasteful, but it *is* an option.
+Hooks are a staple in both BedrockAPI and computing as a whole. It is used to let you to place in points to allow other programs or even other points of your own code to run under the conditions you specify. Additionally you can also gather the returned values of your attached hooks to make decisions on how you want to continue, you could never run the hook at all, or ignore the results. That seems wasteful, but it *is* an option.
   
 ### Creating a Hook
 
@@ -26,7 +26,9 @@ Type checking is an optional, but heavily recommended feature for hooks, as it a
 
 #### Supplying a type
 
-There are two ways to supply a type, however one is less flexible, and generally discouraged. It's still left in as it does hold some extra convenience over the other method. The more flexible method is defining types by their names. (eg. "string", "number", "any", etc.) The less flexible option is inputting objects, and it'll take their type as the one to check. Please be aware that this won't work with strings, as their contents are checked in the previously described method, which would lead to massive logical conflicts.
+There are two ways to supply a type, however one is less flexible, and generally discouraged. It's still left in as it does hold some extra convenience over the other method.  
+The more flexible method is defining types by their names. (eg. "string", "number", "any", etc.)  
+The less flexible option is inputting objects, and it'll take their type as the one to check. Please be aware that this won't work with strings, as their contents are checked in the previously described method, which would lead to massive logical conflicts.
 
 ### Post creation
 
@@ -144,8 +146,26 @@ In this interpretation, you use the results of all your hook's returns, and aggr
 Don't use this suggestion.
 
 ```lua
-[TODO]
+    local results = object.hooks.exampleHook()
+
+    if results then
+        local chosenResult = nil
+        for i,v in pairs(results) do
+            local ran = math.random(1, #results)
+            if ran == 1 then 
+                chosenResult = v
+                break
+            elseif ran == #results then
+                chosenResult = nil -- Unsafe. Good luck!
+            end
+        end
+
+        -- Use computations
+        -- Yes the chosen result can be nil.
+    end
 ```
+
+No but seriously I have no idea why you'd need questionably sound chaos in your code, but this is something you *can* do.  
 
 ### Using a hook (External)
 

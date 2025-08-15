@@ -182,6 +182,8 @@ After you're going to want to create a new object to show a simple hello world m
 
 Creating a `gObject` is simple. We'll do it like this here. Keep in mind you need to parent it to the DOM, or else it will never render.
 
+It's important to note that we don't clear the screen every frame. You can do that yourself or I'll go into a simple solution that I recommend.
+
 ```lua
 -- A Hello World Object! Make sure it's on the DOM
 local hello = bedrockGraphics.objectBase:new():setParent(DOM)
@@ -211,6 +213,15 @@ Since that's only a visual element, we'll wait for a key press with `os.pulleven
 os.pullEvent("key") -- Base CC event pull because it's blocking.
 ```
 
+Lastly, we'll make a quick background object to make sure the frame is 'cleared' every frame. With everything we've learned so far it's a very simple task. We'll set the color of this one to black (`0`):
+
+```lua
+-- Z can be any number. It's just a sorting number. -9999 like this should be the background, unless you set a number lower.
+bedrockGraphics.objectBase:new():setPosition(1,monitor.height):setSize(monitor.width, monitor.height, -9999):setBackgroundColor(0):setParent(DOM)
+```
+
+Put this block just after making your DOM. It's not a needed block, but it'll make expansion easier in many places.
+
 After all of this your project should more or less look like this:
 
 ```lua
@@ -232,6 +243,9 @@ After all of this your project should more or less look like this:
         -- Create a new DOM to render to and set the monitor 
         local DOM = bedrockGraphics.domBuilder:new():addMonitor(monitor)
         
+        -- A background object to stop buffer bleed.
+        bedrockGraphics.objectBase:new():setPosition(1,monitor.height):setSize(monitor.width, monitor.height, -9999):setBackgroundColor(0):setParent(DOM)
+
         -- A Hello World Object! Make sure it's on the DOM
         local hello = bedrockGraphics.objectBase:new():setParent(DOM)
 
