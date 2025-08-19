@@ -8,14 +8,14 @@
 <details>
 <summary>Modules</summary>
     
-[Module Overview](Modules%2FModule-Overview)  
-[Core Module](Modules%2FCore)
+[Module Overview](Modules Module-Overview)  
+[Core Module](Modules Core)
 </details>
 
 <details>
 <summary>Guides</summary>
 
-[Your First Project](Guides%2FYour-First-Project)  
+[Your First Project](Guides Your-First-Project)  
 </details>
 
 <details>
