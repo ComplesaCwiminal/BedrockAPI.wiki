@@ -67,3 +67,37 @@ Now this seems complicated but it's very simple. Just increment a number when yo
 ### How do I use sequence numbers?
 
 That's actually simple. I just use it to make my memory footprint cheaper. Each nonce I make is 256 bits. Which isn't a lot on their own but if I'm tracking millions and millions of them I will run out of memory before I can even fix it. So I only track about 25 nonces. If you're outside of the sequence by a certain window (USE A WINDOW. NETWORKING ISN'T CONSISTENT) then we reject it so we only need enough nonces to fill that window and maybe a few extra for good luck.
+
+### So security makes sense. Now are we done?
+
+I wish; No we aren't done because not everyone wants to sneak in or find secrets. Some people just want to break things, and so we need to fortify against that. You've probably have heard of CloudFlare or DDOS attacks before, and you probably know those can take down sites for long periods of time. Those exist here too, so we need to protect against them.
+
+### DOS? DDOS? What are those?
+
+A DOS is just a DDOS with only one computer. They're simpler and easier to manage but don't forget to because they can easily be deadly to your poor server. There are plenty of ways to handle it but the simplest is rate limiting. Which just means you cut off or ignore anyone who's sending too many things for you to handle or just seems weird.
+
+### Okay fine, rate limiting. How?
+
+Rate limiting is a complex topic in LabWare but we'll start with the simplest. Just don't let people send messages faster than a specific rate. It's simple, it's easy, and it works more than I want to admit. Although it's not perfect so there's a bit more you need to do to be safe. For one. The easiest way to attack someone is through one computer, and in ComputerCraft it can be very effective.
+
+How do you deal with that?
+
+Simple. You track anyone who's ever connected. The messages they've sent recently, the amount of times you've seen them do something weird. How much or how little you trust them as a result.  
+For our case this means if you send too many messages over the course of a minute you will get put in time out. You've probably heard of it before, and it just means you'll get ignored if you continue sending. Now we track how many times you've been in timeout and do two things.   
+First when you get time out your recent messages gets halved. This is so after time out you can send messages again, but not as many. The more time outs you have. The less you can send. At the same time we also make your time out longer and longer as you get timed out more and more. 
+
+### Why do you do this?
+
+This is a bit complex. Most things like DoSes are actually accidental. Somebody makes something but realized they left an infinite loop in it somewhere. Foolish but an accident. We can't let their accident take us down with them, but we also know they won't do it again.
+
+Other times though, it's purposeful, and they will do it again, and again... and again. So if they're cruel like that then they'll likely need to get more creative than just sending messages over and over and over again, and they'll struggle to iterate on it because every time they fail we get more suspicious.
+
+### What if everything fails?
+
+Yeah, sometimes that happens, but if everything else fails we have one last ace up our sleeves. It's called lockdown mode, or preservation mode. As a server you NEVER want to crash. **EVER**. So you need to avoid it at all costs. Here we use preservation mode as a last resort. Turn off all authentication steps, and even trusted clients will be prevented from doing anything but the bare minimum to prove themselves.
+
+Ideally this should never come into play, but in the off chance it does. You'll be glad this exists because falling in battle exposes your users to so much more than just rolling up and hiding in your shell for a while.
+ 
+### Expansion
+
+I design all my toys to be as expandable as I can think to. From BedrockAPI as a microkernel and it's modules. To this and everything else. The labware server has functions to handle authenticated messages for easy expansion. You can prevalidate messages to check if they're yours then run a callback to do your action. Or circumvent my entire system. It's all up to you. I've set up the tools for sending and receiving authenticated messages in the leanest, most efficient package I can think of; So now it's up to you to compose these tools to make a whole. Or use it as I made it and make a smart home. That's cool, too.
