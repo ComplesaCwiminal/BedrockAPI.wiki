@@ -25,6 +25,7 @@ A module definition is something you must return as a part of whatever table you
             Init = init,
             Main = main,
             Cleanup = cleanup,
+            OnModuleChange = onModuleChange,
             events = {
             },
             dependencies = {
@@ -114,6 +115,8 @@ Called just before your core shuts down, and is used to release whatever assets 
         - The delay (in ms) between your main function being called. Setting this too low could cause your computer to freeze, or otherwise lose responsiveness.
 - Priority
         - An older and worse version of run rate. Decides how many times you'll run per update cycle. It is planned to be reworked as a security mechanism against abuse.
+- OnModuleChange
+        - An optional thing that will allow you to detect if your modules change during runtime. If you have `optional`s then you'll likely want to set this to a function.
 
 ### Final notes
 

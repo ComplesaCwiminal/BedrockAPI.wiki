@@ -458,8 +458,8 @@ Queues a timer with a function attached that'll run when it finishes. It'll retu
 | ------------ | -------- | ----------- |
 | maxDuration  | number   | The maximum duration this timer can be set for (by default it's the same as you initially set it to when queueing it)|
 | duration     | number   | The time remaining in the timer |
-| callback     | function | The `callbackFunc` as defined before |
-| Cancel       | function | Allows you to 'cancel' the timer without its callback being run |
+| callback     | function(number) | The `callbackFunc` as defined before. Fires with the time it took to elapse. (use to account for timing errors) |
+| Cancel       | function() | Allows you to 'cancel' the timer without its callback being run |
 
 ### [coreBuilder](#corebuilder):deprecateFunction(Func, ExtraInfo, Severity) {#corebuilder:deprecatefunction}
 

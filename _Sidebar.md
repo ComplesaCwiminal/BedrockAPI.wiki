@@ -25,5 +25,7 @@
 
 <details>
     <summary>Explanations</summary>
-    <a>PLACEHOLDER</a>
+    
+    
+[LabWare](Explanations%2FLabWare)  
 </details>
