@@ -23,7 +23,7 @@ Also since we rely largely on duck typing, you do have the capacity to slot in y
 
 | Value                                  | Type   | Description                                              |
 | -------------------------------------- | ------ | -------------------------------------------------------- |
-| [moduleDefinition](#moduledefinition)  | table  | A table with a [standard format](Modules%2FModule-Overview#user-content-moduledef), required for a module to be integrated into Core |
+| [moduleDefinition](#moduledefinition)  | table  | A table with a [standard format](Modules/Module-Overview#user-content-moduledef), required for a module to be integrated into Core |
 | [type](#type)                             | string | A constant in all bedrock modules; Reads "BedrockModule" |
 | [users](#users)                          | table  |    A debugging value with little external use               |
 | [coreBuilder](#corebuilder)                | table  | A core builder. Separate from Core, it's how instances are managed.|
@@ -207,7 +207,7 @@ Modifies a shared value within the shared value system. A value can deny its own
 
 ### moduleDefinition {#moduledefinition}
 
-A module definition is a simple piece of metadata that ALL Bedrock modules, including Core, have. It defines a large amount of important information, and we go more in depth on it **[here](Modules%2FModule-Overview#user-content-moduledef)**
+A module definition is a simple piece of metadata that ALL Bedrock modules, including Core, have. It defines a large amount of important information, and we go more in depth on it **[here](Modules/Module-Overview#user-content-moduledef)**
 
 Core's specific configuration is as follows:
 

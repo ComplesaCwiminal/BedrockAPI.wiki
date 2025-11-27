@@ -4,7 +4,7 @@ Hooks are a staple in both BedrockAPI and computing as a whole. It is used to le
   
 ### Creating a Hook
 
-Creating a hook requires an [instance of Core](Modules%2FCore#corebuilder) in order to create hooks. This just means you need a coreBuilder created with `coreBuilder:new()`. To use the hook creator you must supply the object you want to attach it to, the hook's name, and optionally the types you expect. You can create a hook on any table. Some common setup steps therefore would be the following:
+Creating a hook requires an [instance of Core](Modules/Core#corebuilder) in order to create hooks. This just means you need a coreBuilder created with `coreBuilder:new()`. To use the hook creator you must supply the object you want to attach it to, the hook's name, and optionally the types you expect. You can create a hook on any table. Some common setup steps therefore would be the following:
 
 Create the core instance, and then create a hook:
 
@@ -169,6 +169,6 @@ No but seriously I have no idea why you'd need questionably sound chaos in your 
 
 ### Using a hook (External)
 
-As a module developer you likely won't be using a hook externally, but it's a vital skill to know in API usage. Luckily external usage is very simple. If you access a hook, (eg. `object.hooks.hookName`) you can run their [`addHook`](Modules%2FCore#hooksexplanation) and [`removeHook`](Modules%2FCore#hooksexplanation) functions on the hook object in order to 'hook in' to a hook, to have your function called when the hook is run, and depending on the hook's implementation you can use your return values to influence the program’s execution. For example returning anything other than `false` or `nil` in a `coreBuilder`'s `onModuleError` hook will 'catch' the error and prevent a crash.
+As a module developer you likely won't be using a hook externally, but it's a vital skill to know in API usage. Luckily external usage is very simple. If you access a hook, (eg. `object.hooks.hookName`) you can run their [`addHook`](Modules/Core#hooksexplanation) and [`removeHook`](Modules/Core#hooksexplanation) functions on the hook object in order to 'hook in' to a hook, to have your function called when the hook is run, and depending on the hook's implementation you can use your return values to influence the program’s execution. For example returning anything other than `false` or `nil` in a `coreBuilder`'s `onModuleError` hook will 'catch' the error and prevent a crash.
 
 *Keep in mind that removing a hook is done by using the metadata/id returned by `addHook`*
