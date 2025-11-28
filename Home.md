@@ -1,10 +1,12 @@
-## Bedrock API Wiki Home
+# ![BedrockAPI Logo](/logo.png "Logo")
 
 Welcome to Bedrock API's wiki page! Bedrock API is a suite of extensible systems coordinated by Bedrock Core. This project is intended to allow for modules implementing high level and low level abstractions, although the included modules are more focused on basic lower level abstractions.
 
 Modules in BedrockAPI are subject to change, and are not guaranteed to have compatibility with earlier or later versions (Although we aim to whenever possible)
 
 ### Getting Started
+
+Get started quickly with the following usage tutorials!
 
 #### Kernel style method
 
