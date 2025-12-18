@@ -120,6 +120,6 @@ Called just before your core shuts down, and is used to release whatever assets 
 
 ### Final notes
 
-Anything past what is defined here is completely up to your specific design needs. This is just the requirements, but there are several other largely useful features you may find useful in other places. There are several other safety and security mechanisms that you'll likely want to use over many conventional Lua techniques like global tables, however they aren't strictly necessary for your module to function and are up to your own discretion to use. 
+Anything past what is defined here is completely up to your specific design needs. This is just the requirements, but there are several other largely useful features you may find useful in other places. There are several other safety and security mechanisms that you'll likely want to use over many conventional Lua techniques like global tables, however they aren't strictly necessary for your module to function and are up to your own discretion to use.
 
 Oh and please remember to `return` your module definition at the end of your script, or else we can't use it.
