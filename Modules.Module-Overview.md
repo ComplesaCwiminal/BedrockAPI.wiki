@@ -38,6 +38,8 @@ A module definition is something you must return as a part of whatever table you
 
                 }
             },
+            requirementWhitelist = nil,
+            requirementBlacklist = nil,
             version = "VERSION"
     }
 
@@ -66,6 +68,30 @@ Dependencies are a very robust and extensible system that you can use when makin
         - The version of the module you're looking for, using semantic versioning. (or pick any version with the wildcard of '*', which will allow any version to pass)
 - Operand
         - The operation you need to do to for it to be a success (eg. >, <, =, ==, >=, <=)
+
+### Requirement Whitelist and Blacklist
+
+The requirement whitelist and blacklists are rather similar to what we've already been talking about,
+however, they have a twist. They control how the dependencies we talked about can effect you. For example, if you don't want modules to be able to require you, you could write something like:
+
+```lua
+        requirementBlacklist = "*",
+```
+
+This is because in code '*' is a symbol called the wildcard symbol. When used like you see above it
+means "match anything", and for a blacklist if you match anything you're saying to blacklist everything.
+To further extend this if you only wanted to blacklist a few items you'd instead write something like
+
+```lua
+        requirementBlacklist = {
+                moduleA = true, -- You can use
+                moduleB = true,   -- Any module you want
+                moduleC = true,     -- As long as you know it's name!
+        }
+```
+
+You see? Just add it as the 'key' in the blacklist list and it'll be blacklisted. To use the whitelist
+works the same way! Although if there is no whitelist then it'll be ignored and it will skip whitelisting. Blacklisting does this, too, but you wouldn't notice it.
 
 ### Events
 
